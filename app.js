@@ -2,8 +2,9 @@ import { clamp, controls, defaults, MAX_COLORS, MAX_SEED, MIN_COLORS, randomColo
 import { builtins, loadCustomPresets, MAX_CUSTOM_PRESETS, saveCustomPresets } from './presets.js';
 import { createRenderController } from './renderers/controller.js';
 import { RenderError } from './renderers/errors.js';
-import { getLanguage, setLanguage, t } from './i18n.js';
+import { getLanguage, getPreferredLanguage, setLanguage, t } from './i18n.js';
 
+setLanguage(getPreferredLanguage(navigator.languages));
 try {
   const savedLanguage = localStorage.getItem('chromatic-flow-language');
   if (savedLanguage) setLanguage(savedLanguage);

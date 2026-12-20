@@ -1,11 +1,27 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getLanguage, messages, setLanguage, t } from '../i18n.js';
+import { getLanguage, getPreferredLanguage, messages, setLanguage, t } from '../i18n.js';
 import { controls, defaults, seedControls } from '../model.js';
 import { renderCPUPixels } from '../renderers/cpu-pixels.js';
 import { RenderError } from '../renderers/errors.js';
 
-test('English is the default and Japanese is an explicit language choice', () => {
+test('browser preferences select the first supported language or default to English', () => {
+  const cases = [
+    [['ja-JP', 'en-US'], 'ja'],
+    [['en-GB', 'ja'], 'en'],
+    [['fr-FR', 'ja'], 'ja'],
+    [['fr-FR', 'en-US', 'ja-JP'], 'en'],
+    [['JA-jp'], 'ja'],
+    [['ja'], 'ja'],
+    [['de-DE', 'fr'], 'en'],
+    [[], 'en'],
+  ];
+  for (const [languages, expected] of cases) {
+    assert.equal(getPreferredLanguage(languages), expected, languages.join(', '));
+  }
+});
+
+test('manual language selection switches translations and rejects unsupported languages', () => {
   assert.equal(getLanguage(), 'en');
   assert.equal(t('exportPng'), 'Export PNG');
   setLanguage('ja');

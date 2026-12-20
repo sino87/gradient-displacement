@@ -5,6 +5,14 @@ export const messages = { en, ja };
 
 let language = 'en';
 
+export function getPreferredLanguage(languages) {
+  for (const locale of languages) {
+    const value = locale.split('-')[0].toLowerCase();
+    if (Object.hasOwn(messages, value)) return value;
+  }
+  return 'en';
+}
+
 export function getLanguage() {
   return language;
 }
