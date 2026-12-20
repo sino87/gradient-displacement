@@ -468,8 +468,8 @@ $('#save-preset').addEventListener('click', () => {
   }
   const names = new Set([...builtins, ...customPresets].map(preset => preset.name));
   let number = 1;
-  while (names.has(`My Flow ${number}`)) number++;
-  const name = prompt(t('presetName'), `My Flow ${number}`)?.trim().slice(0, 32);
+  while (names.has(`My Gradient ${number}`)) number++;
+  const name = prompt(t('presetName'), `My Gradient ${number}`)?.trim().slice(0, 32);
   if (!name) return;
   if (names.has(name)) { notify('presetExists'); return; }
   activePreset = name;
@@ -483,7 +483,7 @@ $('#export').addEventListener('click', async () => {
     const blob = await rendering.exportPNG(state, w, h);
     if (!blob) return;
     const url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = `chromatic-flow-w${warpSeed}-n${noiseSeed}-${w}x${h}.png`; a.click();
+    a.href = url; a.download = `gradient-displacement-w${warpSeed}-n${noiseSeed}-${w}x${h}.png`; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
     notify('exported', { width: w, height: h });
   } catch (error) {
