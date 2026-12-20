@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#151415">
+  <title>Chromatic Flow — Gradient Texture Studio</title>
+  <meta name="description" data-i18n-content="description" content="Procedural gradient generator">
+  <link rel="canonical" href="https://cf.sino.blue/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chromatic Flow">
+  <meta property="og:title" content="Chromatic Flow — Gradient Texture Studio">
+  <meta property="og:description" content="Procedural gradient generator">
+  <meta property="og:url" content="https://cf.sino.blue/">
+  <meta property="og:image" content="https://cf.sino.blue/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chromatic Flow editor with a purple and pink gradient and color controls.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="assets/favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/500.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">Chromatic Flow</h1>
+    <label class="select-wrap language-switch">
+      <select id="language" aria-label="Language" data-i18n-aria-label="language">
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+      </select>
+    </label>
+  </header>
+  <main class="workspace">
+    <section class="editor" aria-label="Texture preview" data-i18n-aria-label="texturePreview">
+      <div class="preview">
+        <div class="stage-toolbar">
+          <div class="toolbar-settings">
+            <label class="select-wrap" title="Aspect ratio" data-i18n-title="aspectRatio"><select id="aspect" aria-label="Aspect ratio" data-i18n-aria-label="aspectRatio"><option value="1">1:1</option><option value="1.7777777778">16:9</option><option value="1.3333333333">4:3</option><option value="0.5625">9:16</option><option value="0.8">4:5</option></select></label>
+            <label class="resolution select-wrap" title="Output size" data-i18n-title="outputSize"><select id="resolution" aria-label="Output size" data-i18n-aria-label="outputSize"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option></select></label>
+          </div>
+          <div class="toolbar-actions">
+            <button id="open-presets" class="tool-button" aria-controls="preset-dialog" aria-haspopup="dialog" aria-expanded="false" data-i18n="presets">Presets</button>
+            <button id="export" class="primary"><span data-icon="download"></span><span id="export-label" data-i18n="exportPng">Export PNG</span></button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="artwork" id="artwork"><canvas id="canvas" aria-label="Gradient image" data-i18n-aria-label="generatedTexture"></canvas><div id="handles" class="handles" hidden></div></div>
+          <p id="error" class="error" hidden></p>
+        </div>
+      </div>
+    </section>
+    <aside class="inspector" aria-label="Parameters" data-i18n-aria-label="parameters">
+      <details class="panel random-panel" aria-labelledby="randomization-title">
+        <summary class="random-heading"><h2 id="randomization-title" data-i18n="randomize">Randomize</h2></summary>
+        <div class="random-body">
+          <div class="random-actions">
+            <button id="randomize" class="secondary" data-randomize="all" data-i18n="all" data-i18n-aria-label="randomizeAll" aria-label="Randomize all">All</button>
+            <button id="randomize-parameters" class="tool-button" data-randomize="parameters" data-i18n="parameters" data-i18n-aria-label="randomizeParameters" aria-label="Randomize parameters">Parameters</button>
+            <button id="randomize-positions" class="tool-button" data-randomize="positions" data-i18n="positions" data-i18n-aria-label="randomizePositions" aria-label="Randomize positions">Positions</button>
+            <button id="randomize-colors" class="tool-button" data-randomize="colors" data-i18n="colors" data-i18n-aria-label="randomizeColors" aria-label="Randomize colors">Colors</button>
+          </div>
+          <div class="random-footer">
+            <button id="clear-random-locks" class="subtle" data-i18n="unlockAll">Unlock all</button>
+            <button id="reset" class="subtle" data-i18n="reset">Reset all</button>
+          </div>
+        </div>
+      </details>
+      <section class="panel palette-panel">
+        <div class="section-heading">
+          <h2 data-i18n="colorPalette">Color palette</h2>
+          <div class="palette-actions">
+            <button id="points" type="button" class="tool-button" aria-pressed="false" aria-controls="handles" data-i18n="editPositions">Edit points</button>
+            <button id="add-color" type="button" class="icon-button" data-icon="add" title="Add color" aria-label="Add color" data-i18n-title="addColor" data-i18n-aria-label="addColor"></button>
+          </div>
+        </div>
+        <div id="palette" class="palette"></div>
+      </section>
+      <section class="panel parameters-panel" aria-labelledby="parameters-title">
+        <h2 id="parameters-title" class="parameters-title" data-i18n="parameters">Parameters</h2>
+        <section class="parameter-group">
+          <div class="section-heading"><h3 data-i18n="gradient">Gradient</h3><button class="toggle" data-toggle="gradient" aria-pressed="true" aria-label="Toggle gradient" data-i18n-aria-label="toggleGradient"><span class="toggle-track" aria-hidden="true"></span></button></div>
+          <div class="controls" data-controls="gradient"></div>
+        </section>
+        <section class="parameter-group">
+          <div class="section-heading"><h3 data-i18n="warp">Warp</h3><button class="toggle" data-toggle="warp" aria-pressed="true" aria-label="Toggle warp" data-i18n-aria-label="toggleWarp"><span class="toggle-track" aria-hidden="true"></span></button></div>
+          <div class="controls" data-controls="warp"></div>
+        </section>
+        <section class="parameter-group">
+          <div class="section-heading"><h3 data-i18n="blur">Gloss &amp; blur</h3><button class="toggle" data-toggle="blur" aria-pressed="true" aria-label="Toggle gloss and blur" data-i18n-aria-label="toggleBlur"><span class="toggle-track" aria-hidden="true"></span></button></div>
+          <div class="controls" data-controls="blur"></div>
+        </section>
+        <section class="parameter-group">
+          <div class="section-heading"><h3 data-i18n="texture">Texture</h3><button class="toggle" data-toggle="texture" aria-pressed="true" aria-label="Toggle texture" data-i18n-aria-label="toggleTexture"><span class="toggle-track" aria-hidden="true"></span></button></div>
+          <div class="controls" data-controls="texture"></div>
+        </section>
+      </section>
+    </aside>
+  </main>
+  <dialog id="preset-dialog" class="preset-dialog" aria-labelledby="preset-title">
+    <div class="preset-dialog-heading">
+      <h2 id="preset-title" data-i18n="presets">Presets</h2>
+      <div class="preset-dialog-actions">
+        <button id="save-preset" class="subtle"><span data-icon="add"></span><span data-i18n="savePreset">Save</span></button>
+        <button id="close-presets" class="icon-button" data-icon="close" aria-label="Close presets" title="Close presets" data-i18n-aria-label="closePresets" data-i18n-title="closePresets" autofocus></button>
+      </div>
+    </div>
+    <p id="preset-status" class="preset-status" role="status" hidden></p>
+    <div id="preset-list" class="preset-list"></div>
+  </dialog>
+  <div role="status" id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
