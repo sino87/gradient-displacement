@@ -4,6 +4,7 @@ const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 const entries = [
   'index.html', 'style.css', 'app.js', 'model.js', 'presets.js', 'i18n.js',
+  'LICENSE', 'THIRD_PARTY_NOTICES.md',
   'favicon.ico', 'assets', 'locales', 'renderers',
 ];
 

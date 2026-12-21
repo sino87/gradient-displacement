@@ -2,6 +2,7 @@ import { clamp, getActiveEffects } from '../model.js';
 import { RenderError } from './errors.js';
 
 const fract = n => n - Math.floor(n);
+// Adapted from Hash without Sine by David Hoskins (MIT); see THIRD_PARTY_NOTICES.md.
 function hash(x, y) {
   let a = fract(x * .1031), b = fract(y * .1031), c = fract(x * .1031);
   const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33);

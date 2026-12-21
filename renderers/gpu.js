@@ -14,6 +14,7 @@ const common = `#version 300 es
 precision highp float;
 in vec2 uv;
 out vec4 frag;
+// Hash without Sine by David Hoskins (MIT); see THIRD_PARTY_NOTICES.md.
 float hash(vec2 p){
   vec3 q=fract(vec3(p.xyx)*0.1031);
   q+=dot(q,q.yzx+33.33);
@@ -24,6 +25,7 @@ float noise(vec2 p){
   f=f*f*(3.0-2.0*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
 }
+// RGB to HSV by Sam Hocevar (WTFPL); see THIRD_PARTY_NOTICES.md.
 vec3 rgb2hsv(vec3 c){
   vec4 K=vec4(0.0,-1.0/3.0,2.0/3.0,-1.0);
   vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));

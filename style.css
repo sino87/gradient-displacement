@@ -27,6 +27,9 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
   margin: 0;
   background: var(--base);
   color: var(--text);
@@ -62,7 +65,7 @@ button:hover {
   background: #ffffff0a;
 }
 
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -73,6 +76,7 @@ button:disabled {
 }
 
 .topbar {
+  flex: none;
   height: var(--header-height);
   display: flex;
   align-items: center;
@@ -122,13 +126,36 @@ button:disabled {
 }
 
 .workspace {
-  height: calc(100dvh - var(--header-height));
+  flex: 1;
+  width: 100%;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0,1fr) 320px;
-  min-height: calc(100dvh - var(--header-height));
+  min-height: 0;
   max-width: 1900px;
   margin: 0 auto;
+}
+
+.site-footer {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--page-gutter) env(safe-area-inset-bottom);
+  border-top: 1px solid var(--border);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-size);
+  min-height: var(--control-size);
+  color: var(--muted);
+  outline-offset: -3px;
+}
+
+.site-footer a:hover {
+  color: var(--text);
 }
 
 .editor {
@@ -924,6 +951,9 @@ html:has(.preset-dialog[open]) {
 }
 
 @media (any-pointer: coarse), (max-width: 640px), (max-width: 900px) and (orientation: portrait) {
+  .site-footer a {
+    min-height: var(--touch-size);
+  }
   :where(button:not(.preset,.handle))::after {
     content: "";
     position: absolute;
@@ -972,7 +1002,11 @@ html:has(.preset-dialog[open]) {
   html {
     scroll-padding-top: calc(var(--preview-height,0px) + 12px);
   }
+  body {
+    height: auto;
+  }
   .workspace {
+    flex: none;
     display: flex;
     flex-direction: column;
     height: auto;
